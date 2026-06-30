@@ -7,6 +7,21 @@ const productRepository = {
     createProduct: async (data) => {
         return Product.create(data);
     },
-}
+
+    getProductById: async (id) => {
+        return Product.findById(id);
+    },
+
+      updateProduct: async (id, data) => {
+    return Product.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true,
+    });
+  },
+
+    deleteProduct: async (id) => {
+        return Product.findByIdAndDelete(id);
+    }
+};
 
 export default productRepository

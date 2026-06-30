@@ -1,7 +1,10 @@
 import express from 'express';
 import productController from '../controllers/product.controller.js';
 import validate from '../middlewares/validate.js';
-import {createProductSchema} from '../schemas/product.schema.js';
+import {
+  createProductSchema,
+  updateProductSchema,
+} from "../schemas/product.schema.js";
 
 
 
@@ -20,5 +23,5 @@ router
   .get(productController.getProductById)
   .patch(validate({ body: updateProductSchema }), productController.updateProduct)
   .delete(productController.deleteProduct);
-  
+
 export default router;

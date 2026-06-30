@@ -6,3 +6,5 @@ export const createProductSchema = z.object({
   price: z.number().nonnegative('Price must be non-negative'),
   stock: z.number().int('Stock must be an integer').nonnegative('Stock must be non-negative').optional().default(0),
 });
+
+export const updateProductSchema = createProductSchema.partial();
