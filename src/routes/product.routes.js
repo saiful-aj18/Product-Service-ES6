@@ -14,4 +14,11 @@ router
     .get(productController.getAllProducts)
 
 
+
+router
+  .route("/:id")
+  .get(productController.getProductById)
+  .patch(validate({ body: updateProductSchema }), productController.updateProduct)
+  .delete(productController.deleteProduct);
+  
 export default router;

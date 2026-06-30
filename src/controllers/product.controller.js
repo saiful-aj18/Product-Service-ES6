@@ -28,6 +28,47 @@ const productController =  {
         return next(error);
         }
     },
-}
+    getProductById: async (req, res, next) => {
+    try {
+      const product = await productService.getProductById(req.params.id);
+
+      return sendResponse(res, {
+        message: "Product fetched successfully",
+        data: product,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  updateProduct: async (req, res, next) => {
+    try {
+      const product = await productService.updateProduct(
+        req.params.id,
+        req.body
+      );
+
+      return sendResponse(res, {
+        message: "Product updated successfully",
+        data: product,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  deleteProduct: async (req, res, next) => {
+    try {
+      await productService.deleteProduct(req.params.id);
+
+      return sendResponse(res, {
+        message: "Product deleted successfully",
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+};
+
 
 export default productController
